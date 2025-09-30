@@ -5,7 +5,7 @@ MESSAGE = "Network security"
 KEY = 3
 
 
-def caesar_cipher(text: str, shift: int) -> str:
+def cesar_cipher(text: str, shift: int) -> str:
     result = ""
 
     for char in text:
@@ -19,7 +19,7 @@ def caesar_cipher(text: str, shift: int) -> str:
     return result
 
 
-decrypt_caesar = lambda text, shift: caesar_cipher(text, -shift)
+decrypt_caesar = lambda text, shift: cesar_cipher(text, -shift)
 
 
 def letter_frequencies(text):
@@ -60,7 +60,7 @@ if __name__ == "__main__":
     with open("reference.txt", "r", encoding="utf-8") as f:
         reference = f.read()
 
-    ciphertext = caesar_cipher(MESSAGE, KEY)
+    ciphertext = cesar_cipher(MESSAGE, KEY)
 
     key, plaintext = cryptanalysis(ciphertext, reference)
 
